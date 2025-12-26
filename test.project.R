@@ -1,0 +1,1 @@
+function ()  {     project_name <- .stopifnotproject("Change to a valid ProjectTemplate directory and run test.project() again.")     load.project()     require.package("testthat", attach = TRUE)     files = dir("tests", pattern = "[.][rR]$", full.names = TRUE)     invisible(lapply(files, testthat::test_file, env = environment())) }

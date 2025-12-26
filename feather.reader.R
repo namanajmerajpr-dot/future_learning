@@ -1,0 +1,1 @@
+function (data.file, filename, variable.name)  {     .require.package("feather")     assign(variable.name, feather::read_feather(filename), envir = .TargetEnv) }

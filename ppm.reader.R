@@ -1,0 +1,1 @@
+function (data.file, filename, variable.name)  {     .require.package("pixmap")     assign(variable.name, pixmap::read.pnm(filename), envir = .TargetEnv) }

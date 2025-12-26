@@ -1,0 +1,1 @@
+function (data.file, filename, variable.name)  {     load(filename, envir = .TargetEnv) }

@@ -1,0 +1,1 @@
+function (template)  {     oldwd <- setwd(.get.template(template))     on.exit(setwd(oldwd), add = TRUE)     migrate.project() }

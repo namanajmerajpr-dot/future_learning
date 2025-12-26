@@ -1,0 +1,1 @@
+function (data.file, filename, variable.name)  {     assign(variable.name, readRDS(filename), envir = .TargetEnv) }

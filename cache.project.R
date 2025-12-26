@@ -1,0 +1,1 @@
+function ()  {     project_name <- .stopifnotproject("Change to a valid ProjectTemplate directory and run cache.project() again.")     project_data <- unique(c(get.project()[["data"]], .cached.variables()))     for (dataset in project_data) {         message(paste("Caching", dataset))         cache(dataset)     } }

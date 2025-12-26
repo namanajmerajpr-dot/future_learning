@@ -1,0 +1,1 @@
+function (target, source = "minimal")  {     if (dirname(target) == ".") {         target <- file.path(getOption("ProjectTemplate.templatedir",              "."), target)     }     create.project(target, template = source) }

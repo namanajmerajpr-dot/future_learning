@@ -1,0 +1,1 @@
+function (data.file, filename, variable.name)  {     .require.package("foreign")     assign(variable.name, foreign::read.mtp(filename), envir = .TargetEnv) }

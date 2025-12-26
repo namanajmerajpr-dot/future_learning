@@ -1,0 +1,1 @@
+function (data.file, filename, variable.name)  {     file.info <- translate.dcf(filename)     file.type <- paste("\\.", file.info[["extension"]], "$",          sep = "")     do.call(extensions.dispatch.table[[file.type]], list(data.file,          file.info[["path"]], variable.name)) }
