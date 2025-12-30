@@ -2,78 +2,68 @@
 
 ## Project Overview
 
-This project presents an exploratory learning analytics study conducted on a large-scale Massive Open Online Course (MOOC) delivered via the FutureLearn platform. The course analysed is *“Cyber Security: Safety at Home, Online, and in Life”*, offered across seven different runs.
+The project provides a report on the exploratory learning analytics research that was implemented on a massive open online course (MOOC) on the FutureLearn platform. The course in question is the one called the Cyber Security: Safety at Home, Online, and in Life, which was provided in seven versions.
 
-The primary objective of this project is to understand patterns of learner engagement and examine how behavioural engagement relates to course completion outcomes. The analysis is designed to demonstrate data understanding, analytical reasoning, and reproducible data science practices using R.
+The main aim of this project will be to learn trends of learners engagement and how behavioural engagement correlates with the outcome of course completion.
 
----
 
 ## Analytical Framework
 
-The project follows the CRISP-DM (Cross-Industry Standard Process for Data Mining) methodology and is structured around two iterative analytical cycles:
+The project is based on the CRISP-DM (Cross-Industry Standard Process of Data Mining) approach, and it is organized into two analytic cycles:
 
-1. **Cycle 1 – Business Understanding and Exploration**
-   - Examination of enrolment patterns and course completion rates across multiple runs.
-   - Comparison of completion behaviour at an aggregate (run-level) scale.
+1. **Cycle 1 - Business Understanding and Exploration**
+        - Analysis of enrolment and completion rates of courses in series of runs.
+        - Comparison of comparison completion behaviour at an aggregate (run-level) scale.
 
-2. **Cycle 2 – Engagement and Completion Analysis**
-   - Investigation of behavioural engagement as a factor associated with course completion.
-   - Analysis of learner interaction patterns using step-level activity data.
+2. **Cycle 2 - Commitment and Execution **
+             - Behavioural engagement as a variable that relates to course completion is investigated.
+             - Step-level data analysis on the interaction patterns amongst learners.
 
-This iterative approach allows the analysis to evolve from high-level exploration to more focused insights.
-
----
+Such a recurrent method enables the analysis to become less broad-based exploration and more specific.
 
 ## Data Description and Selection Rationale
 
-The dataset provided for this project consists of more than fifty raw data files exported from the FutureLearn platform. These files capture diverse aspects of learner behaviour, including enrolments, step activity, surveys, video interactions, and other engagement signals.
+The data set used in this project is a set of over fifty raw data files that were extracted out of FutureLearn platform. These files record various elements of the behaviour of learners, such as enrolments, step activity, surveys, video interactions and other engagement indicators.
 
-Rather than using all available files, this project intentionally prioritises a subset of relevant data sources:
-- **Enrolment data** to identify learners, course runs, and completion outcomes.
-- **Step-level activity data** to derive behavioural engagement measures.
+Instead of working on all possible files, this project makes a deliberate effort to give priority to a collection of useful data sources:
+Enrolment information to determine learners, course courses and completion output.
+Activity data at steps to yield behavioural engagement measures.
 
-Other data sources (such as surveys and video logs) were reviewed during the data understanding phase but excluded from further analysis due to sparsity, limited coverage across course runs, or weaker relevance to the core research objective. This selective approach reflects real-world analytics practice, where analytical focus is guided by research questions rather than data volume.
-
----
+Other sources of data (surveys and video logs) were considered during the data understanding stage and not used in further analysis because of their sparseness, inadequate coverage across course runs, or poor support of the primary research problem. Such a biased method is indicative of real life analytics, in which an analytical agenda is shaped by research questions, and not the amount of data.
 
 ## Methodology and Tools
 
 - **Programming Language:** R  
 - **Key Libraries:** `dplyr`, `ggplot2`, `scales`  
-- **Workflow:** Reproducible R Markdown analysis  
-- **Data Processing:** Structured data preparation pipelines  
-- **Visualisation:** Run-level and learner-level summaries  
+- **Workflow:** Reproducible work and analysis in R Markdown  
+- **Processing Data:** Structured Data Preparation Pipelines. 
+- **Visualisations:** Summary of levels of run and learners.  
 
-The analysis emphasises transparency, interpretability, and reproducibility. All results are generated directly from raw data during report execution, ensuring the analysis can be reproduced in a clean environment.
+The analysis focuses on transparency, interpretability and reproducibility. All outputs are created out of raw data when the report is being executed so that the analysis can be replicated in a clean environment.
 
----
 
 ## Key Insights
 
-- Course completion rates vary across different runs of the MOOC, indicating potential cohort or temporal effects.
-- Learners who complete the course exhibit higher levels of behavioural engagement compared to non-completing learners.
-- Engagement serves as a strong indicator of learner persistence, aligning with findings in existing learning analytics literature.
+The rates of completion of the courses differ in the various runs of the MOOC and this may suggest cohort or time effects.
+Students who undertake the course demonstrate greater forms of behavioural involvement than non-students.
+The engagement is a powerful measure of persistence of the learner, which is consistent with the results in the current literature of learning analytics.
 
-It is important to note that the analysis is exploratory and descriptive. While strong associations are observed, causal relationships are not inferred.
-
----
+It should be mentioned that analysis is exploratory and descriptive. Though there are good associations, no causal relationships are drawn.
 
 ## Project Output
 
-The final output of the project is an analytical report generated using R Markdown:
+An analytical report created with the help of R Markdown is the final project deliverable:
 
 - **File:** `analysis_report.html`
 - **Content:**  
   - Introduction and problem context  
   - CRISP-DM driven analysis  
-  - Visualisations of completion and engagement patterns  
-  - Evaluation, discussion, and limitations  
+  - Visuals of completion and engagement frequency.  
+  - Comparison, discussion and limitations.  
 
-The report is designed to be readable by both technical and non-technical audiences.
-
----
+The report will be readable by the technical and non-technical.
 
 ## Reproducibility
 
-The project is fully reproducible. The analysis can be regenerated by knitting the R Markdown file:
+This project can be reproduced.Regeneration of the analysis by knitting of R Markdown File is possible.
 

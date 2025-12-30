@@ -13,52 +13,36 @@ library(scales)
 
 ## 1. Introduction
 
-Learning Analytics is an interdisciplinary field that focuses on the measurement, collection, analysis, and reporting of data related to learners and their learning contexts. The primary objective of learning analytics is to better understand and optimise learning processes, learner engagement, and educational outcomes, particularly in digital and online learning environments.
+Learning Analytics is an interdisciplinary branch, which is concerned with the measurement, collection, analysis and reporting of data on the learners and their learning conditions. The main goal of learning analytics is to be more aware and optimise learning processes, engagement and learning outcomes especially in digital and online learning procedures.
 
-Massive Open Online Courses (MOOCs) generate large volumes of learner interaction data, offering unique opportunities to study learner behaviour at scale. However, the availability of extensive raw data also presents challenges related to data relevance, noise, and meaningful interpretation.
+Massive Open Online Courses (MOOCs) produce new amounts of learner interaction data, providing unprecedented chances to research learner behaviour in the scale. Nonetheless, the presence of large amounts of raw data also comes with the problems concerning the relevance of data, noise, and meaningful interpretation.
 
-This report analyses learner engagement data from seven runs of the “Cyber Security: Safety at Home, Online, and in Life” MOOC delivered via the FutureLearn platform. The analysis aims to explore patterns of enrolment, engagement, and course completion using reproducible data science workflows implemented in R.
+This report compares learner engagement data of seven courses of the MOOC, Cyber Security: Safety at Home, Online, and in Life which is provided through the FutureLearn platform.
 
-Rather than focusing on predictive modelling, this project emphasises exploratory analysis, methodological transparency, and analytical reasoning, aligning with best practices in applied learning analytics.
+Instead of prioritising predictive modelling, this project puts more emphasis on exploratory analysis, methodological clarity, and analytical arguments, which can be considered best practices in applied learning analytics.
+
 
 
 ## 2. CRISP-DM Cycle 1: Business Understanding
 
-From the perspective of online course providers, learner retention and course completion are critical indicators of course effectiveness. MOOCs often experience high enrolment numbers but relatively low completion rates, making it important to understand the behavioural factors associated with learner persistence.
+In the view of online course providers, retention and course completion of learners are the important figures of course effectiveness. MOOCs tend to record a large number of enrolment and a lower completion rate, and it is important to appreciate the behavioural variables related to the persistence of learners.
 
-The initial objective of this analysis is to examine enrolment patterns and completion outcomes across multiple course runs. By comparing completion rates across runs, the analysis seeks to identify high-level trends and potential variability in learner behaviour over time.
+The first aim of the analysis is to analyze the trends in enrolment and completion results of several course runs. The analysis aims at identifying higher-level trends and possible variations in learner behaviour over a period of time by comparing completion rates among the runs.
 
-This stage of the CRISP-DM process establishes a foundational understanding of the problem domain and informs subsequent analytical decisions.
+This step of CRISP-DM process initiates a base level of the knowledge of the problem domain and guides future decisions of the analysis.
 
 
 ## 3. Data Understanding
 
-The dataset provided for this project consists of raw data exports from the FutureLearn platform, covering seven runs of the same MOOC. In total, the dataset contains more than fifty individual data files, capturing different dimensions of learner behaviour, including enrolments, step-level activity, survey responses, video interactions, and team participation.
+The data that will be utilized in this project will be raw data export of the FutureLearn platform, seven runs of the same MOOC. Overall, the data set consists of over fifty individual data files thus representing various aspects of learner behaviour and encompassing enrolments, step-work activity, survey data, video activity, and team engagement.
 
-Initial exploration revealed that not all data sources were equally suitable for addressing the primary research question. Several files contained sparse responses, limited coverage across course runs, or information that was only indirectly related to learner engagement and completion.
+The preliminary search has shown that some data sources were not equally applicable in the context of answering the main research question. Some files had unresponsive data, subpar coverage of course runs or data that was indirectly related to learner engagement and completion.
 
-Additionally, timestamp variables were stored as character strings, and missing values were inconsistently encoded using empty strings and placeholder labels such as “Unknown”. These issues required careful preprocessing before meaningful analysis could be performed.
+Storing of timestamp variables was also performed in character form and missing values were inconsistently coded as empty strings and as place holders labels like Unknown. Such problems had to be preprocessed prior to meaningful analysis.
 
-Based on this understanding, the analysis prioritised enrolment records and step-level engagement data, as these sources most directly represent learner participation and persistence.
+With this in mind, analysis focused on enrolment records and step-level engagement data as these data points are the most direct measure of the learner participation and persistence.
 
-
-## 4. Data Preparation
-
-Data preparation was conducted using reproducible data transformation pipelines implemented with the `dplyr` package in R. Enrolment data from multiple course runs were combined into a unified analytical table, enabling cross-run comparisons.
-
-Completion indicators were derived from enrolment records to distinguish between learners who completed the course and those who did not. Engagement measures were constructed using observable learner actions, such as participation in course steps, to provide a behavioural proxy for learner involvement.
-
-Throughout the preparation phase, emphasis was placed on transparency and reproducibility. Data transformations were clearly defined, and assumptions made during preprocessing were documented to support interpretability and future extension of the analysis.
-
-
-## 5. CRISP-DM Cycle 2: Business Understanding
-
-Following initial exploration of enrolment and completion patterns, the analytical focus was refined to investigate the relationship between learner engagement and course completion.
-
-The key question addressed in this phase is whether learners who complete the course exhibit systematically higher levels of engagement compared to those who do not. Understanding this relationship can provide valuable insights for course designers seeking to improve learner retention and learning outcomes.
-
-This refined objective guided the selection of engagement metrics and visualisations presented in the subsequent analysis.
-
+To gain a clearer picture on the number of learners in the course runs and how they are spread, the number of enrolled learners in the course runs is picturised below.
 
 ```{r data-prep, include=FALSE}
 # Read enrolment data
@@ -111,6 +95,43 @@ final_analytics <- combined_steps %>%
   )
 ```
 
+
+```{r learners-per-run, echo=FALSE}
+ggplot(run_summary, aes(x = run_id, y = total_learners)) +
+  geom_col(fill = "darkorange") +
+  labs(
+    title = "Number of Learners per Course Run",
+    x = "Course Run",
+    y = "Total Learners"
+  ) +
+  theme_minimal()
+```
+
+## 4. Data Preparation
+
+The preparation of data involved reproducible data transformation pipelines using the dplyr package of R to take enrolment data across a number of course runs and compile it into a single analysis table, which allows making cross-run comparisons.
+
+Enrolment records were used to come up with completion indicators used to differentiate between those learners who completed the course and the ones who did not. The measures of engagement were made based on visible activities of the learners, e.g. completion of course activities, which offer a behavioural proxy of the learner participation.
+
+During the preparation stage, transparency and reproducibility were of importance. Data transformations were also specified, and any assumptions that were employed in the preprocessing process were recorded to facilitate interpretability and extension of the analysis in the future.
+
+
+
+## 5. CRISP-DM Cycle 2: Business Understanding
+
+After preliminary research on enrolment and completion patterns, the depth of analysis was narrowed down to examine the relationship between course completion and the engagement of the learner.
+
+The central question to be answered in this stage is whether learners that have gone through the course express a systematically increased level of engagement than those that have not. The relationship is valuable in the perspective of course designers who might want to enhance the retention rate and learning achievements of learners.
+
+This polished goal informed the choice of engagement measure and visualisation that was used in the analysis that followed.
+
+## 6. Analysis & Results
+
+### 6.1 Overall Course Completion Distribution
+
+The chart beneath shows the general distribution of learners that attended the course against those that did not. This will give a broad view of learner persistence in all course runs.
+
+
 ```{r completion-plot, echo=FALSE, warning=FALSE, message=FALSE}
 ggplot(run_summary, aes(x = run_id, y = completion_rate)) +
   geom_col(fill = "steelblue") +
@@ -122,6 +143,30 @@ ggplot(run_summary, aes(x = run_id, y = completion_rate)) +
   ) +
   theme_minimal()
 ```
+
+### 6.2 Engagement Comparison by Completion Status
+
+This boxplot will compare the engagement of learners who attended the course and the ones who did not. The visualisation shows variations in the median levels of engagement, variability, and outliers.
+
+
+
+```{r engagement-boxplot, echo=FALSE}
+ggplot(final_analytics,
+       aes(x = completed_course, y = total_steps_completed, fill = completed_course)) +
+  geom_boxplot(alpha = 0.7, outlier.colour = "grey50") +
+  labs(
+    title = "Engagement Distribution by Course Completion",
+    x = "Completed Course",
+    y = "Total Steps Completed"
+  ) +
+  theme_minimal()
+```
+
+
+### 6.3 Distribution of Engagement Levels
+
+The following histogram shows the distribution of the mean of all learner engagement, and it is possible to compare the trend of engagement by both the completing and the non- completing learners.
+
 
 ```{r engagement-plot, echo=FALSE, warning=FALSE, message=FALSE}
 ggplot(final_analytics,
@@ -136,26 +181,47 @@ ggplot(final_analytics,
   theme_minimal()
 ```
 
+### 6.4 Completion Trend Across Course Runs
+
+In another bid to examine the variation in learner outcomes over time, course completion rates were analyzed in relation to consecutive runs of the MOOC. The approach of visualising completion as a trend will contribute to more contextualisation compared to run-level comparisons and will help determine whether the completion behaviour is stable or varies with various cohorts.
+
+The trend observed indicates that there are no extreme deviations of completion rates in spite of the variation of completion rates between different runs. It means that the pattern of learner-persistence remains rather constant, which confirms the strength of engagement-completion correlations identified in the preceding stages of the analysis.
+
+```{r completion-trend, echo=FALSE}
+ggplot(run_summary, aes(x = run_id, y = completion_rate, group = 1)) +
+  geom_line(color = "steelblue", linewidth = 1) +
+  geom_point(size = 2) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(
+    title = "Trend of Course Completion Rate Across Runs",
+    x = "Course Run",
+    y = "Completion Rate"
+  ) +
+  theme_minimal()
+```
+
+
 
 ## 7. Evaluation & Discussion
 
-The analysis indicates a clear association between learner engagement and course completion across multiple runs of the Cyber Security MOOC. Learners who completed the course demonstrated higher levels of sustained interaction with course content compared to non-completing learners, supporting the notion that behavioural engagement plays a critical role in learner persistence.
+The analysis reveals that there is a definite relationship between learner engagement and completion of the course that is taught in various runs of the Cyber Security MOOC. Students who undertook the course showed greater reaches of enduring engagement with course materials than those who failed to undertake the course, and this concept has affirmed the idea that behavioural engagement is a crucial factor in determining persistence in learners.
 
-Despite the availability of a large number of raw data files, this analysis intentionally focused on a subset of relevant data sources. Enrolment and step-level activity data were prioritised because they provide direct and observable indicators of learner participation. Other data sources, such as surveys and video interaction logs, were reviewed during the data understanding phase but excluded from further analysis due to sparsity, limited response rates, or weaker alignment with the core research question.
+Although the raw data files are abundant, it was not the whole range of data source that was subjected to this analysis. The enrolment and step-level activity data were prioritised as they offer direct and measurable indicators of the participation of the learners. The data understanding phase reviewed other data sources, including surveys and video interaction logs, but decided not to continue the analysis because of the sparsity and low response rate or less relevant to the main research question.
 
-Run-level completion rates revealed variation across different course runs, suggesting that cohort characteristics or temporal factors may influence learner outcomes. However, the consistent relationship between engagement and completion across runs indicates that engagement is a robust indicator of learner persistence in online learning environments.
+There was variation between the run-level completion rates across course runs, which indicates that cohort factors or temporal factors could affect the outcome of the learners. Nevertheless, the fact that engagement and completion have a unified relationship through the runs shows that engagement is a good predictor of learner perseverance in the online learning condition.
 
-It is important to note that this analysis is exploratory and descriptive in nature. While engagement measures are strongly associated with completion outcomes, they should be interpreted as proxies for learning behaviour rather than direct measures of learning effectiveness. Establishing causal relationships would require more detailed temporal modelling and additional contextual variables.
+It should be mentioned that the type of analysis is exploratory and descriptive. Although there is a close relationship between the measures of engagement and the completion outcomes, the measures are taken as proxies of learning behaviour and not as the actual measures of learning effectiveness. The only way to construct causal relationships would be to have more time modelling and factoring in more variables.
 
-Overall, the findings align with existing learning analytics literature, reinforcing the importance of early and sustained engagement in supporting successful learning outcomes in large-scale online courses.
+
 
 ## 8. Conclusion
 
-This project demonstrates the application of learning analytics techniques to a real-world MOOC dataset using reproducible and transparent analytical workflows in R. By systematically applying the CRISP-DM methodology, the analysis progressed from high-level enrolment exploration to a focused investigation of engagement and completion behaviour.
+The systematic utilisation of the CRISP-DM approach helped to take the analysis stepwise to the high-level enrolment exploration to a narrow-scoped analysis of engagement and completion behaviour.
 
-The results highlight the importance of behavioural engagement as a key factor associated with course completion. While the analysis was intentionally scoped to a subset of relevant data sources, it provides meaningful insights into learner persistence and establishes a strong foundation for future, more detailed investigations.
+The findings demonstrate that behavioural engagement is an important factor that is linked to course completion. Although the analysis was purposefully limited to the specific range of the relevant data, it offers the valuable insights on the learner persistence and sets the solid background of further, more in-depth research.
 
-Future work could extend this analysis by incorporating additional behavioural signals, temporal engagement patterns, or predictive modelling approaches to further understand learner success and dropout dynamics in online learning environments.
+Future research may build on this analysis by including other behavioural indicator(s) or a more detailed pattern of temporal engagements, or predictive modelling techniques to further comprehend the dynamics of learner success and dropout in an online learning context.
+
 
 
 
